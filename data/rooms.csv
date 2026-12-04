@@ -1,0 +1,7 @@
+room_id,room_name,room_type,capacity
+GD101,LRC GD Room 1,GD Room,4
+GD102,LRC GD Room 2,GD Room,6
+GD103,LRC GD Room 3,GD Room,10
+PHD01,LRC PhD Room 1,PhD Room,4
+PHD02,LRC PhD Room 2,PhD Room,8
+LAB01,LRC Computer Lab,Computer Lab,20

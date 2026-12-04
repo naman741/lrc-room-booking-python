@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Presentation - Campus Study Room &amp; Lab Slot Booking System</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Calibri", "Segoe UI", Arial, sans-serif; background: #e2e8f0; color: #1e293b; }
+  .toolbar { position: fixed; top: 0; left: 0; right: 0; height: 46px; background: #0f766e; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 100; font-size: 14px; }
+  .toolbar button { background: #fff; color: #0f766e; border: none; padding: 5px 12px; border-radius: 4px; font-weight: bold; cursor: pointer; margin-left: 6px; }
+  .deck { margin-top: 64px; display: flex; flex-direction: column; align-items: center; padding-bottom: 40px; }
+  .slide { width: 900px; min-height: 500px; background: #fff; border-radius: 8px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12); padding: 40px 48px; margin-bottom: 24px; display: none; flex-direction: column; justify-content: space-between; border-top: 8px solid #0f766e; }
+  .slide.active { display: flex; }
+  .slide h1 { font-size: 30px; color: #0f766e; margin: 0 0 10px 0; }
+  .slide h2 { font-size: 24px; color: #0f766e; border-bottom: 2px solid #cbd5e1; padding-bottom: 8px; margin: 0 0 18px 0; }
+  .subtitle { font-size: 17px; color: #475569; margin-bottom: 22px; }
+  ul, ol { font-size: 18px; line-height: 1.65; margin: 0; padding-left: 24px; }
+  li { margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+  th, td { border: 1px solid #94a3b8; padding: 8px 10px; text-align: left; }
+  th { background: #f0fdfa; color: #0f766e; }
+  code { background: #f1f5f9; padding: 2px 5px; border-radius: 3px; font-family: "Courier New", monospace; font-size: 0.92em; }
+  .footer { display: flex; justify-content: space-between; font-size: 13px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 20px; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .deck { margin-top: 0; padding: 0; }
+    .slide { display: flex !important; box-shadow: none; border: 1px solid #cbd5e1; border-top: 8px solid #0f766e; page-break-after: always; margin: 0 auto 12px auto; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div><strong>2026CSAE100 Project Presentation</strong> &mdash; Use Arrow Keys or Buttons</div>
+  <div>
+    <span id="counter">Slide 1 / 8</span>
+    <button onclick="prevSlide()">Prev</button>
+    <button onclick="nextSlide()">Next</button>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+</div>
+
+<div class="deck">
+
+  <div class="slide active">
+    <div>
+      <img src="../web/bennett-logo.png" alt="Bennett University Logo" style="height:48px; margin-bottom:10px;">
+      <p style="color:#475569; font-weight:bold; margin-bottom:8px;">BENNETT UNIVERSITY &bull; SCHOOL OF CSET</p>
+      <h1>LRC (Learning Resource Center) Room &amp; GD Slot Booking System</h1>
+      <div class="subtitle">Computational Thinking and Programming (2026CSAE100) &bull; Academic Year 2026–27</div>
+      <table>
+        <tr><th>Team Member</th><th>Enrollment Number</th><th>Module</th></tr>
+        <tr><td>Naman Nandan</td><td>S26CSEU0155</td><td><code>data_handler.py</code> &amp; CSV Storage</td></tr>
+        <tr><td>Akshit Negi</td><td>S26CSEU0163</td><td><code>web/</code> Interface &amp; Search</td></tr>
+        <tr><td>Montek Agrawal</td><td>S26CSEU0168</td><td><code>slot_analyzer.py</code> (Clash &amp; Best-Fit)</td></tr>
+        <tr><td>Ajist Vajpayee</td><td>S26CSEU0153</td><td><code>app.py</code> &amp; Testing</td></tr>
+      </table>
+    </div>
+    <div class="footer"><span>Batch 5 / Section 3</span><span>Slide 1 of 8</span></div>
+  </div>
+
+  <div class="slide">
+    <div>
+      <h2>Problem Statement &amp; Intended Users</h2>
+      <ul>
+        <li><strong>Problem:</strong> Informal or paper-based LRC bookings for GD rooms, PhD rooms, and labs cause double-bookings, wasted time finding empty rooms, and small groups occupying large rooms.</li>
+        <li><strong>Intended Users:</strong> Undergraduate students, PhD scholars, project groups, and LRC coordinators.</li>
+        <li><strong>Goal:</strong> Prevent clashes automatically, suggest best-fit free rooms, and show peak usage hours.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>LRC Room &amp; GD Slot Booking System</span><span>Slide 2 of 8</span></div>
+  </div>
+
+  <div class="slide">
+    <div>
+      <h2>Project Objectives</h2>
+      <ol>
+        <li>Store room details and bookings persistently in CSV files (<code>rooms.csv</code>, <code>bookings.csv</code>).</li>
+        <li>Show a daily slot-wise availability grid across all rooms.</li>
+        <li>Prevent room clashes, student double-bookings, and capacity overflows.</li>
+        <li>Suggest best-fit alternative rooms (<code>capacity - group_size</code>) when a slot is unavailable.</li>
+        <li>Support searching/cancelling bookings and summarizing peak booking hours.</li>
+      </ol>
+    </div>
+    <div class="footer"><span>LRC Room &amp; GD Slot Booking System</span><span>Slide 3 of 8</span></div>
+  </div>
+
+  <div class="slide">
+    <div>
+      <h2>Program Modules</h2>
+      <table>
+        <tr><th>File</th><th>Responsibility</th></tr>
+        <tr><td><code>data_handler.py</code></td><td>Loads/saves CSV files, generates unique IDs, validates <code>YYYY-MM-DD</code> dates.</td></tr>
+        <tr><td><code>slot_analyzer.py</code></td><td>Checks clashes, finds best-fit alternative rooms, computes peak-slot summary.</td></tr>
+        <tr><td><code>app.py</code></td><td>Local Python <code>http.server</code> serving the web page and handling booking/cancel requests.</td></tr>
+        <tr><td><code>web/</code></td><td>Clean browser UI (<code>index.html</code>, <code>style.css</code>, <code>script.js</code>).</td></tr>
+        <tr><td><code>test_booking_system.py</code></td><td>5 automated test cases (normal, clash, boundary, invalid date, summary).</td></tr>
+      </table>
+    </div>
+    <div class="footer"><span>LRC Room &amp; GD Slot Booking System</span><span>Slide 4 of 8</span></div>
+  </div>
+
+  <div class="slide">
+    <div>
+      <h2>Python Concepts &amp; Data Structures Used</h2>
+      <ul>
+        <li><strong>Tuple (<code>TIME_SLOTS</code>):</strong> Fixed 1-hour daily slots.</li>
+        <li><strong>Dictionary (<code>rooms</code>, bookings):</strong> Fast lookup by <code>room_id</code> and clear named fields.</li>
+        <li><strong>List (<code>bookings</code>, <code>suggestions</code>):</strong> Dynamic booking storage and sorted alternatives.</li>
+        <li><strong>Set (<code>booked_rooms</code>, <code>students</code>):</strong> Fast conflict check and unique student count.</li>
+        <li><strong>File Handling &amp; Exceptions:</strong> <code>csv</code> module, <code>try/except ValueError</code>, and <code>datetime.strptime</code>.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>LRC Room &amp; GD Slot Booking System</span><span>Slide 5 of 8</span></div>
+  </div>
+
+  <div class="slide">
+    <div>
+      <h2>Computational Features</h2>
+      <ul>
+        <li><strong>Two-Level Clash Check (<code>check_clash</code>):</strong> Blocks both <code>STUDENT_CLASH</code> (same student in two rooms) and <code>ROOM_CLASH</code> (room already taken).</li>
+        <li><strong>Best-Fit Room Suggestion (<code>find_alternative_rooms</code>):</strong> Finds free rooms with <code>capacity &gt;= group_size</code> and sorts by <code>extra_seats = capacity - group_size</code>.</li>
+        <li><strong>Peak Slot Summary (<code>get_summary</code>):</strong> Tracks total bookings, unique students, and busiest hour.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>LRC Room &amp; GD Slot Booking System</span><span>Slide 6 of 8</span></div>
+  </div>
+
+  <div class="slide">
+    <div>
+      <h2>Testing Summary (5 / 5 Passed)</h2>
+      <table>
+        <tr><th>Test Case</th><th>Type</th><th>Result</th></tr>
+        <tr><td>T1: Normal CSV save &amp; reload (<code>BK001</code> &rarr; <code>BK002</code>)</td><td>Normal</td><td>PASS</td></tr>
+        <tr><td>T2: Clash check &amp; best-fit suggestion (<code>PHD01</code> first)</td><td>Conflict</td><td>PASS</td></tr>
+        <tr><td>T3: Capacity boundary (4 vs 5 in <code>GD101</code>)</td><td>Boundary</td><td>PASS</td></tr>
+        <tr><td>T4: Invalid date rejection (<code>2026-02-30</code>)</td><td>Invalid Input</td><td>PASS</td></tr>
+        <tr><td>T5: Peak slot summary calculation</td><td>Summary</td><td>PASS</td></tr>
+      </table>
+    </div>
+    <div class="footer"><span>LRC Room &amp; GD Slot Booking System</span><span>Slide 7 of 8</span></div>
+  </div>
+
+  <div class="slide">
+    <div>
+      <h2>Conclusion &amp; Future Scope</h2>
+      <ul>
+        <li><strong>Conclusion:</strong> A clean, modular Python web project solving campus room scheduling with CSV storage, clash prevention, best-fit suggestions, and peak-hour summary.</li>
+        <li><strong>Future Scope:</strong> Supporting multi-hour consecutive bookings and optional student login.</li>
+        <li><strong>Live Demo &amp; Viva Questions</strong></li>
+      </ul>
+    </div>
+    <div class="footer"><span>LRC Room &amp; GD Slot Booking System</span><span>Slide 8 of 8</span></div>
+  </div>
+
+</div>
+
+<script>
+  var slides = document.querySelectorAll('.slide');
+  var current = 0;
+  function showSlide(index) {
+    if (index < 0) index = 0;
+    if (index >= slides.length) index = slides.length - 1;
+    slides[current].classList.remove('active');
+    current = index;
+    slides[current].classList.add('active');
+    document.getElementById('counter').textContent = 'Slide ' + (current + 1) + ' / ' + slides.length;
+  }
+  function nextSlide() { showSlide(current + 1); }
+  function prevSlide() { showSlide(current - 1); }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+  });
+</script>
+</body>
+</html>

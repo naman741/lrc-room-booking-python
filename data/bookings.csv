@@ -1,0 +1,11 @@
+booking_id,room_id,student_id,student_name,date,slot,group_size,purpose
+BK001,GD101,E26CSE014,Aarav Sharma,2026-12-04,09:00-10:00,3,Python project discussion
+BK002,GD102,E26CSE029,Diya Verma,2026-12-04,10:00-11:00,5,Group discussion prep
+BK003,LAB01,E26CSE041,Rohan Mehta,2026-12-04,10:00-11:00,14,Coding club practice
+BK004,PHD01,E26PHD007,Ananya Gupta,2026-12-04,11:00-12:00,2,Research paper review
+BK005,GD101,E26CSE063,Kabir Nair,2026-12-04,14:00-15:00,4,DSA study group
+BK006,PHD02,E26PHD011,Siddharth Rao,2026-12-04,14:00-15:00,6,Thesis seminar prep
+BK007,GD103,E26CSE077,Sneha Iyer,2026-12-04,10:00-11:00,9,Debate team GD
+BK008,GD102,E26CSE088,Vikram Joshi,2026-12-05,09:00-10:00,4,Physics lab report
+BK009,PHD01,E26PHD007,Ananya Gupta,2026-12-05,15:00-16:00,3,Literature review
+BK010,GD101,E26CSE095,Meera Patel,2026-12-05,10:00-11:00,3,Exam revision
